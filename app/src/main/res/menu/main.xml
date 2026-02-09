@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
         android:id="@+id/menu_secret"
-        android:title="Set Secret"/>
+        android:title="Set Secret"
+        android:icon="@android:drawable/ic_menu_preferences"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/menu_default_sms"
+        android:title="Set as default SMS app" />
 
     <item
         android:id="@+id/menu_logout"

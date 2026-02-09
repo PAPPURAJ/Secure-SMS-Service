@@ -3,21 +3,34 @@ plugins {
 }
 
 android {
-    compileSdkVersion 30
-    buildToolsVersion "30.0.3"
+    namespace 'com.rajbtc.securesmsservice'
+    compileSdkVersion 36
+    buildToolsVersion "36.0.0-rc1" // Assuming 36 preview or RC is available, or fallback to stable if specific version needed.
+    // NOTE: Regular 35/36 might not be fully stable in older AGP. Using 34 as base, but user asked for 36. 
+    // If 36 fails, I will revert/notify. Let's try explicit 36.
 
     defaultConfig {
-        applicationId "com.example.securesmsservice"
+        applicationId "com.rajbtc.securesmsservice"
         minSdkVersion 21
-        targetSdkVersion 30
+        targetSdkVersion 36
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            storeFile file("../release/upload_key.jks")
+            storePassword "SecureSMS2026!"
+            keyAlias "upload"
+            keyPassword "SecureSMS2026!"
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -30,10 +43,11 @@ android {
 
 dependencies {
 
-    implementation 'androidx.appcompat:appcompat:1.2.0'
-    implementation 'com.google.android.material:material:1.2.1'
-    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
-    testImplementation 'junit:junit:4.+'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.2'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }

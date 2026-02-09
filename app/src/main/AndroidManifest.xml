@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.securesmsservice">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Permissions for direct SMS send (no app switch) -->
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Permissions for default SMS app (receive & read SMS) -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.READ_SMS" />
 
@@ -15,16 +18,25 @@
         android:theme="@style/Theme.SecureSMSService">
         <activity
             android:name=".LoginActivity"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:exported="false" />
         <activity
             android:name=".message.MainMessage"
             android:exported="false"
             android:parentActivityName=".conversation.MainMenu"/>
-        <activity android:name=".conversation.MainMenu" />
+        <activity android:name=".conversation.MainMenu"
+            android:exported="false"/>
+
+        <!-- Receiver for incoming SMS when app is default SMS app -->
+        <receiver
+            android:name=".sms.SmsReceiver"
+            android:exported="true">
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.provider.Telephony.SMS_DELIVER_ACTION" />
+            </intent-filter>
+        </receiver>
         <activity
             android:name=".SplashScreen"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
